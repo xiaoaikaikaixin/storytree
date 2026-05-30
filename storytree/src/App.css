@@ -1,0 +1,5 @@
+.appShell {
+  min-height: 100svh;
+  color: var(--st-text);
+  background: var(--st-bg);
+}

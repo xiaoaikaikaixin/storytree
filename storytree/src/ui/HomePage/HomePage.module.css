@@ -1,0 +1,516 @@
+.page {
+  min-height: 100svh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 240px 1fr 240px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(6, 7, 16, 0.65);
+  backdrop-filter: blur(12px);
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logoMark {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 189, 82, 0.9) 0%, rgba(255, 189, 82, 0.15) 55%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(circle at 65% 65%, rgba(92, 192, 255, 0.75) 0%, rgba(92, 192, 255, 0.08) 55%, rgba(0, 0, 0, 0) 70%);
+  box-shadow: 0 0 22px rgba(255, 189, 82, 0.15);
+}
+
+.logoText {
+  display: inline-block;
+  line-height: 50px;
+  font-size: 24px;
+  border-width: 8px;
+  border-style: double;
+  border-color: #000000;
+  font-family: var(--st-display);
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  background: linear-gradient(180deg, rgba(255, 233, 191, 0.95) 0%, rgba(255, 189, 82, 0.92) 55%, rgba(196, 140, 58, 0.95) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.navItem {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  padding: 8px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 120ms ease, background 120ms ease;
+  font-size: 14px;
+}
+
+.navItem:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.86);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.loginBtn {
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(120, 205, 255, 0.35);
+  background: linear-gradient(180deg, rgba(92, 192, 255, 0.2) 0%, rgba(92, 192, 255, 0.08) 100%);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.hero {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.heroBanner {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 18px;
+  min-height: 170px;
+}
+
+.heroBackdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.18) 50%,
+      rgba(0, 0, 0, 0.78) 100%
+    ),
+    radial-gradient(
+      1200px 240px at 20% 50%,
+      rgba(255, 189, 82, 0.22) 0%,
+      rgba(0, 0, 0, 0) 62%
+    ),
+    radial-gradient(
+      1100px 260px at 70% 40%,
+      rgba(92, 192, 255, 0.18) 0%,
+      rgba(0, 0, 0, 0) 65%
+    ),
+    url("https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=cinematic%20photorealistic%20film%20still%2C%20luxury%20ballroom%20banquet%20at%20night%2C%20elegant%20couple%20dancing%20in%20a%20crowded%20gala%2C%20warm%20chandelier%20lighting%2C%20soft%20bokeh%2C%2035mm%20lens%2C%20high%20detail%2C%20widescreen%2C%20no%20text%2C%20no%20watermark&image_size=landscape_16_9");
+  background-size: cover;
+  background-position: center 32%;
+  filter: saturate(1.08) contrast(1.02);
+}
+
+.heroBackdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 260px at 50% 30%, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 100%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.heroCopy {
+  position: relative;
+  max-width: 64ch;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--st-serif);
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 28px rgba(255, 189, 82, 0.12);
+}
+
+.heroSub {
+  margin: 10px 0 0;
+  color: var(--st-muted);
+  font-size: 14px;
+}
+
+.heroCtas {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.heroMeta {
+  margin-top: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.heroAside {
+  padding: 16px;
+}
+
+.asideTitle {
+  font-size: 13px;
+  color: var(--st-muted);
+  margin-bottom: 12px;
+}
+
+.asideCard {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asideBadge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 189, 82, 0.32);
+  background: rgba(255, 189, 82, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.asideName {
+  font-weight: 740;
+}
+
+.asideHint {
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
+.hot {
+  margin-top: 18px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-weight: 760;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.sectionLink {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.sectionLink:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.storyRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.storyCard {
+  overflow: hidden;
+  min-width: 0;
+  padding: 12px;
+}
+
+.storyPoster {
+  height: 116px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(700px 180px at 30% 40%, rgba(92, 192, 255, 0.14) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(700px 180px at 70% 40%, rgba(255, 189, 82, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.storyCard[data-theme='gold'] .storyPoster {
+  background: radial-gradient(700px 180px at 40% 45%, rgba(255, 189, 82, 0.2) 0%, rgba(0, 0, 0, 0) 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.storyCard[data-theme='blue'] .storyPoster {
+  background: radial-gradient(700px 180px at 40% 45%, rgba(92, 192, 255, 0.22) 0%, rgba(0, 0, 0, 0) 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.storyCard[data-theme='rose'] .storyPoster {
+  background: radial-gradient(700px 180px at 40% 45%, rgba(255, 122, 69, 0.2) 0%, rgba(0, 0, 0, 0) 60%),
+    rgba(255, 255, 255, 0.04);
+}
+
+.storyBody {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.storyTitle {
+  font-weight: 740;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.storySub {
+  color: var(--st-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.storyStats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.miniRow {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.miniTile {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.18);
+  padding: 8px 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.miniThumb {
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.miniLike {
+  font-size: 12px;
+  color: rgba(255, 189, 82, 0.9);
+  font-weight: 700;
+}
+
+.lower {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.2fr 1.2fr;
+  gap: 12px;
+}
+
+.block {
+  padding: 16px;
+  min-width: 0;
+}
+
+.blockTitle {
+  font-weight: 740;
+}
+
+.blockSub {
+  margin-top: 8px;
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
+.stepRow {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stepItem {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.stepIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 189, 82, 0.22);
+  background: rgba(255, 189, 82, 0.12);
+}
+
+.stepText {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sparkline {
+  margin-top: 14px;
+  height: 120px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(700px 140px at 30% 45%, rgba(92, 192, 255, 0.16) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(700px 140px at 70% 45%, rgba(255, 189, 82, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+    rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.sparkGlow {
+  position: absolute;
+  inset: -30px;
+  background: conic-gradient(from 90deg, rgba(92, 192, 255, 0.0), rgba(92, 192, 255, 0.22), rgba(255, 189, 82, 0.18), rgba(92, 192, 255, 0.0));
+  filter: blur(18px);
+  opacity: 0.65;
+}
+
+.pills {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rankList {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.rankItem {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.rankScore {
+  color: rgba(255, 189, 82, 0.9);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.noticeList {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.noticeItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.noticeTitle {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+}
+
+.noticeDate {
+  color: var(--st-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1200px) {
+  .storyRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lower {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .storyRow {
+    grid-template-columns: 1fr;
+  }
+
+  .lower {
+    grid-template-columns: 1fr;
+  }
+}

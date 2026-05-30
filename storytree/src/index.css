@@ -1,0 +1,119 @@
+:root {
+  --st-bg: radial-gradient(1200px 800px at 20% 10%, rgba(64, 116, 255, 0.25) 0%, rgba(0, 0, 0, 0) 60%),
+    radial-gradient(900px 700px at 80% 30%, rgba(255, 196, 94, 0.15) 0%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(180deg, #0a0d1a 0%, #070816 40%, #050615 100%);
+  --st-panel: rgba(17, 19, 35, 0.72);
+  --st-panel-2: rgba(12, 14, 28, 0.6);
+  --st-border: rgba(255, 255, 255, 0.12);
+  --st-text: rgba(255, 255, 255, 0.86);
+  --st-muted: rgba(255, 255, 255, 0.62);
+  --st-faint: rgba(255, 255, 255, 0.42);
+  --st-glow-a: rgba(90, 195, 255, 0.55);
+  --st-glow-b: rgba(255, 189, 82, 0.55);
+  --st-danger: rgba(255, 128, 64, 0.65);
+  --st-drop: rgba(152, 160, 176, 0.55);
+  --st-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+
+  --st-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  --st-serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong,
+    'SimSun', serif;
+  --st-display: 'Cinzel', var(--st-serif);
+  --st-mono: ui-monospace, Consolas, 'SFMono-Regular', Menlo, monospace;
+
+  font: 16px/1.5 var(--st-sans);
+  color: var(--st-text);
+  background: #050615;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--st-bg);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.stContainer {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+.stPanel {
+  background: var(--st-panel);
+  border: 1px solid var(--st-border);
+  border-radius: 16px;
+  box-shadow: var(--st-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.stButton {
+  appearance: none;
+  border: 1px solid var(--st-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+  color: var(--st-text);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.stButton:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.stButtonPrimary {
+  border-color: rgba(120, 205, 255, 0.55);
+  background: linear-gradient(180deg, rgba(92, 192, 255, 0.26) 0%, rgba(92, 192, 255, 0.12) 100%);
+}
+
+.stButtonDanger {
+  border-color: rgba(255, 128, 64, 0.55);
+  background: linear-gradient(180deg, rgba(255, 128, 64, 0.22) 0%, rgba(255, 128, 64, 0.1) 100%);
+}
+
+.stTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--st-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--st-muted);
+  font-size: 12px;
+}
+
+.stTitle {
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+
+.stSubtitle {
+  margin: 0;
+  color: var(--st-muted);
+}

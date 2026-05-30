@@ -1,0 +1,60 @@
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border: 1px solid var(--st-border);
+  border-radius: 16px;
+  background: rgba(10, 12, 26, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.logo {
+  font-weight: 750;
+  letter-spacing: 0.6px;
+}
+
+.story {
+  color: var(--st-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .story {
+    display: none;
+  }
+
+  .right {
+    gap: 8px;
+  }
+
+  .right :global(.stTag) {
+    display: none;
+  }
+}
+
